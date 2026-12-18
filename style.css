@@ -902,6 +902,14 @@ div.rrdimage > img {
 	filter: invert(0.92) hue-rotate(180deg);
 }
 
+/* traffic.cgi: the images of vnStat are rendered on white as well */
+img[src*="/graphs/vnstat-" i] {
+	display: block;
+	max-width: 100%;
+	border-radius: var(--radius-small);
+	filter: invert(0.92) hue-rotate(180deg);
+}
+
 /*
 	Dark mode: form controls
 
