@@ -1,0 +1,8 @@
+# Only the theme is versioned: backups of firewalls, copies of IPFire and local scripts stay out
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/style.css
+!/screenshots/

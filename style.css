@@ -1,0 +1,1590 @@
+/*
+	IPFire dark theme
+
+	Based on the stylesheet of IPFire 2.29 Core Update 207 (style_original.css).
+	The sections follow the original in the same order, so a new original can be
+	compared section by section. Everything only needed for the dark mode is
+	collected in the "Dark mode" sections at the end.
+*/
+
+:root {
+	color-scheme: dark;
+
+	/*
+		Zone and status colours, muted for the dark mode (IPFire: green #339933,
+		red #993333, blue #333399, orange #ff9933, OpenVPN #339999, IPsec
+		#990099, WireGuard #ff007f). Pages also write the IPFire colours into
+		their HTML: "Dark mode: zone colours" below swaps them for these.
+	*/
+	--color-green          : #2c6b3a;
+	--color-green-invert   : #ffffff;
+	--color-red            : #8a3434;
+	--color-red-invert     : #ffffff;
+	--color-blue           : #393e88;
+	--color-blue-invert    : #ffffff;
+	--color-orange         : #a65c1f;
+	--color-orange-invert  : #ffffff;
+	--color-ovpn           : #2a6f6f;
+	--color-ipsec          : #763077;
+	--color-wireguard      : #a12d66;
+	--color-yellow         : #ffbe00;
+	--color-yellow-invert  : #1a1a1a;
+	--color-black          : #0b0c0e;
+	--color-black-invert   : #ffffff;
+
+	/* Table rows: "grey" is the darker row in the original, "light grey" the lighter one */
+	--color-grey           : #23272e;
+	--color-light-grey     : #1b1e24;
+
+	--color-primary        : #ff2e52;
+	--color-primary-invert : #ffffff;
+	--color-text           : #e6e8eb;
+
+	/* Dark mode */
+	--color-bg             : #0f1115;
+	--color-surface        : #16191e;
+	--color-surface-raised : #1f2329;
+	--color-head           : #2b3038;
+	--color-head-hover     : #363c46;
+	--color-border         : #2a2e36;
+	--color-border-strong  : #3b414b;
+	--color-table-border   : #30353e;
+	--color-text-muted     : #9aa2ae;
+	--color-link           : #ff5c78;
+	--color-link-hover     : #ff8a9e;
+	--color-focus          : rgba(255, 46, 82, 0.35);
+	--color-error-text     : #ff7b7b;
+	--color-warning-text   : #ffcf4d;
+	--color-highlight      : rgba(255, 190, 0, 0.22);
+
+	--radius               : 10px;
+	--radius-small         : 6px;
+	--shadow               : 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* This controls the width of the fixed width layouts */
+
+.fixed {
+	width: 960px !important;
+}
+
+/* Fonts */
+
+@font-face {
+	font-family: "Prompt";
+	font-style: normal;
+	font-weight: 400;
+	src: local("Prompt Regular"), local("Prompt-Regular"), url(../fonts/Prompt-Regular.ttf) format("truetype");
+	unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Prompt";
+	font-style: normal;
+	font-weight: 400;
+	src: local("Prompt Regular"), local("Prompt-Regular"), url(../fonts/Prompt-Regular.ttf) format("truetype");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Prompt";
+	font-style: normal;
+	font-weight: 500;
+	src: local("Prompt Medium"), local("Prompt-Medium"), url(../fonts/Prompt-Medium.ttf) format("truetype");
+	unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Prompt";
+	font-style: normal;
+	font-weight: 500;
+	src: local("Prompt Medium"), local("Prompt-Medium"), url(../fonts/Prompt-Medium.ttf) format("truetype");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Prompt";
+	font-style: normal;
+	font-weight: 700;
+	src: local("Prompt Bold"), local("Prompt-Bold"), url(../fonts/Prompt-Bold.ttf) format("truetype");
+	unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Prompt";
+	font-style: normal;
+	font-weight: 700;
+	src: local("Prompt Bold"), local("Prompt-Bold"), url(../fonts/Prompt-Bold.ttf) format("truetype");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Basic Stuff */
+
+* {
+	margin: 0;
+}
+
+html {
+	height: 100vh;
+	scrollbar-color: var(--color-border-strong) var(--color-bg);
+}
+
+body {
+	/* A soft glow of the IPFire red at the top instead of the full red gradient */
+	background:
+		radial-gradient(1200px 420px at 50% -120px, rgba(255, 46, 82, 0.28), transparent 70%),
+		var(--color-bg);
+	background-attachment: fixed;
+
+	/*
+		Space below the footer: html has a fixed height, so the bottom margin of
+		the last box does not count when scrolling, a padding does
+	*/
+	padding-bottom: 1.5em;
+
+	font-family: "Prompt", sans-serif;
+	font-size: 9pt;
+
+	color: var(--color-text);
+	accent-color: var(--color-primary);
+	-webkit-font-smoothing: antialiased;
+}
+
+::selection {
+	background-color: rgba(255, 46, 82, 0.4);
+	color: #ffffff;
+}
+
+h1, h2, h3, h4, h5 {
+	font-size: 20px;
+}
+
+h6 {
+	font-size: 1em;
+}
+
+br.clear {
+	clear: both;
+}
+
+img {
+	padding: 3px;
+}
+
+a {
+	text-decoration: underline;
+	text-decoration-color: rgba(255, 92, 120, 0.45);
+	text-underline-offset: 2px;
+	color: var(--color-link);
+}
+
+a:hover {
+	text-decoration: none;
+	color: var(--color-link-hover);
+}
+
+p {
+	line-height: 1.8em;
+}
+
+hr {
+	margin: 0.3em 0 0.3em 0;
+	border: 0;
+	border-top: 1px solid var(--color-border);
+}
+
+iframe {
+	border: 0;
+}
+
+.pull-right {
+	float: right !important;
+}
+
+/*
+	Text Alignment
+*/
+
+.text-left {
+	text-align: left;
+}
+
+.text-center {
+	text-align: center;
+}
+
+.text-right {
+	text-align: right;
+}
+
+/*
+	Text Colors
+*/
+.text-error {
+	color: var(--color-error-text);
+}
+
+/* Header */
+
+#header {
+	margin: 0 auto;
+}
+
+/* Logo */
+
+#logo {
+	height: 65px;
+	margin-top: 1em;
+}
+
+#logo h1 {
+	color: #ffffff;
+	font-size: 3.5em;
+	font-weight: bold;
+	letter-spacing: -0.02em;
+}
+
+#logo h1 a {
+	color: var(--color-primary);
+	text-decoration: none;
+}
+
+/* Main */
+
+.bigbox {
+	margin: 0 auto;
+	margin-top: 0.75em;
+	padding: 1.5em 2em 0 2em;
+	background: var(--color-surface);
+
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+}
+
+section {
+	margin-bottom: 2rem;
+}
+
+section.is-box {
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	background-color: rgba(255, 255, 255, 0.02);
+}
+
+section.is-error {
+	color: var(--color-error-text);
+	border: 1px solid var(--color-red);
+	background-color: rgba(153, 51, 51, 0.14);
+}
+
+section.is-warning {
+	color: var(--color-warning-text);
+	border: 1px solid rgba(255, 190, 0, 0.55);
+	background-color: rgba(255, 190, 0, 0.08);
+}
+
+section.is-error a, section.is-warning a {
+	color: inherit;
+}
+
+section.is-error ul, section.is-warning ul {
+	padding: 0;
+	margin-bottom: 0 !important;
+}
+
+section.is-error ul li, section.is-warning ul li {
+	list-style-type: none;
+}
+
+section .title {
+	margin-bottom: 1rem;
+	padding-bottom: 0.35rem;
+	border-bottom: 1px solid var(--color-border);
+}
+
+section.is-error .title {
+	border-bottom: 1px solid var(--color-red);
+}
+
+section.is-warning .title {
+	border-bottom: 1px solid rgba(255, 190, 0, 0.55);
+}
+
+#main_inner {
+	padding-bottom: 1.5em;
+}
+
+#main_inner p {
+	margin-bottom: 2em;
+}
+
+#main_inner ul {
+	margin-bottom: 2em;
+}
+
+#main_inner h1 {
+	font-size: 1.8em;
+	margin-bottom: 1em;
+	color: #ffffff;
+}
+
+#main_header > * {
+	display: inline-block;
+	vertical-align: baseline;
+}
+
+#main_header > span {
+	margin-left: 0.8em;
+}
+
+#main_header img {
+	padding: 0;
+
+	/* The help icon sits on the baseline of the title, as in the original */
+	margin: 0;
+	vertical-align: baseline;
+}
+
+/* The footer is a bigbox as well */
+#footer {
+	display: flow-root;
+	padding: 1em 2em;
+	color: var(--color-text-muted);
+}
+
+#footer strong {
+	color: var(--color-text);
+}
+
+#footer a {
+	color: inherit;
+	text-decoration: none;
+}
+
+#footer a:hover {
+	color: var(--color-link-hover);
+	text-decoration: underline;
+}
+
+#traffic {
+	order: 2;
+	margin-left: auto;
+	min-width: 20em;
+	line-height: 32px;
+	text-align: right;
+	color: var(--color-text-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+#traffic strong, #traffic span {
+	color: var(--color-text);
+}
+
+/* Menu (a bigbox as well, same side padding so all boxes have the same width) */
+#cssmenu {
+	display: flex;
+	align-items: center;
+	padding: 0.4em 2em;
+	font-weight: 500;
+}
+
+#cssmenu a {
+	color: var(--color-text);
+	display: inline-block;
+	line-height: 32px;
+	padding: 0 1em;
+	text-decoration: none;
+	border-radius: var(--radius-small);
+}
+
+#cssmenu ul {
+	list-style: none;
+	padding: 0;
+}
+
+#cssmenu > ul {
+	order: 1;
+	display: flex;
+	gap: 0.15em;
+
+	/* The text of the first entry lines up with the page title */
+	margin-left: -1em;
+}
+
+#cssmenu > ul > li {
+	position: relative;
+}
+
+#cssmenu > ul > li.active > a, #cssmenu > ul > li:hover > a {
+	color: #ffffff;
+	background: var(--color-surface-raised);
+	box-shadow: inset 0 -2px 0 var(--color-primary);
+}
+
+#cssmenu .has-sub:hover > ul {
+	display: block;
+}
+
+#cssmenu .has-sub ul {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+
+	/* Stay above the time range selector of the graphs */
+	z-index: 2;
+
+	padding: 0.35em;
+	background: var(--color-surface-raised);
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+}
+
+#cssmenu .has-sub ul li a {
+	min-width: 12em;
+	background: transparent;
+	color: var(--color-text);
+	display: block;
+	line-height: 1.4;
+	padding: 0.5em 0.8em;
+	white-space: nowrap;
+}
+
+#cssmenu .has-sub ul li:hover a {
+	color: var(--color-primary-invert);
+	background: var(--color-primary);
+}
+
+/* This decorates all tables with class="tbl" */
+
+table {
+	border-spacing: 0;
+}
+
+/*
+	Form Tables
+*/
+table.form {
+	width: 100%;
+
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+}
+
+table.form:last-child {
+	margin-bottom: 0;
+}
+
+table.form tr td:first-child {
+	width: 25%;
+}
+
+table.form tr td {
+	vertical-align: top;
+}
+
+table.form tr td input[type=text],
+table.form tr td input[type=number],
+table.form tr td select,
+table.form tr td textarea {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+table.form tr.header td {
+	font-weight: bold;
+
+	margin-top: 1rem;
+}
+
+table.form tr.action td {
+	padding-top: 1rem;
+
+	text-align: right;
+}
+
+table.form tr.action td form {
+	display: inline;
+}
+
+.tbl {
+	width: 100%;
+}
+
+.tbl tr.is-warning td {
+	color: var(--color-yellow-invert) !important;
+	background-color: var(--color-yellow) !important;
+}
+
+.tbl th {
+	color: #ffffff;
+	border-top: 1px solid var(--color-table-border);
+	border-bottom: 1px solid var(--color-table-border);
+	background: var(--color-head);
+	padding: 0.35em 0.5em;
+
+	text-align: center;
+	font-weight: bold;
+}
+
+.tbl th[scope=row] {
+	text-align: left;
+}
+
+.tbl tr:nth-child(odd) td {
+	background-color: var(--color-grey);
+}
+
+.tbl tr:nth-child(even) td {
+	background-color: var(--color-light-grey);
+}
+
+/*
+	Classes to overwrite the automatic colouring
+*/
+.tbl tr.is-odd td {
+	background-color: var(--color-grey);
+}
+
+.tbl tr.is-even td {
+	background-color: var(--color-light-grey);
+}
+
+.tbl th:first-child {
+	border-left: 1px solid var(--color-table-border);
+}
+
+.tbl th:last-child {
+	border-right: 1px solid var(--color-table-border);
+}
+
+.tbl td {
+	padding: 0.3em 0.5em;
+}
+
+.tbl tr td:first-child {
+	border-left: 1px solid var(--color-table-border);
+}
+
+.tbl tr td:last-child {
+	border-right: 1px solid var(--color-table-border);
+}
+
+.tbl tr:first-child td {
+	border-top: 1px solid var(--color-table-border);
+}
+
+.tbl tr:last-child td {
+	border-bottom: 1px solid var(--color-table-border);
+}
+
+/* Rounded corners of the whole table (thead or tbody) */
+.tbl > :first-child > tr:first-child > :first-child {
+	border-top-left-radius: var(--radius-small);
+}
+
+.tbl > :first-child > tr:first-child > :last-child {
+	border-top-right-radius: var(--radius-small);
+}
+
+.tbl > :last-child > tr:last-child > :first-child {
+	border-bottom-left-radius: var(--radius-small);
+}
+
+.tbl > :last-child > tr:last-child > :last-child {
+	border-bottom-right-radius: var(--radius-small);
+}
+
+.tbl .status {
+	text-align: center;
+	font-weight: bold;
+}
+
+.tbl .status.is-running, .tbl .status.is-connected {
+	background-color: var(--color-green);
+	color: var(--color-green-invert);
+}
+
+.tbl .status.is-stopped, .tbl .status.is-disconnected {
+	background-color: var(--color-red);
+	color: var(--color-red-invert);
+}
+
+.tbl .status.is-fixed {
+	width: 33%;
+}
+
+.tbl .status.is-connecting {
+	background-color: var(--color-orange);
+	color: var(--color-orange-invert);
+}
+
+.tbl .status.is-vulnerable {
+	background-color: var(--color-red);
+	color: var(--color-red-invert);
+}
+
+.tbl .status.is-mitigation, .tbl .status.is-disabled {
+	background-color: var(--color-blue);
+	color: var(--color-blue-invert);
+}
+
+.tbl .status.is-not-affected {
+	background-color: var(--color-green);
+	color: var(--color-green-invert);
+}
+
+/* Small labels (e.g. for the features of WiFi clients) */
+
+.badge {
+	display: inline-block;
+	margin: 0.125rem;
+	padding: 0.125rem 0.5rem;
+
+	border-radius: 999px;
+	font-size: 0.8rem;
+	white-space: nowrap;
+
+	/* Only draw an outline so that badges are visible on any background */
+	border: 1px solid var(--color-border-strong);
+	background-color: transparent;
+	color: var(--color-text);
+}
+
+.badge.is-warning {
+	border-color: var(--color-orange);
+	background-color: var(--color-orange);
+	color: var(--color-orange-invert);
+}
+
+/* Interfaces */
+
+.tbl .intf {
+	text-align: center;
+	font-weight: bold;
+}
+
+.tbl .intf.red {
+	background-color: var(--color-red);
+	color: var(--color-red-invert);
+}
+
+.tbl .intf.green {
+	background-color: var(--color-green);
+	color: var(--color-green-invert);
+}
+
+.tbl .intf.orange {
+	background-color: var(--color-orange);
+	color: var(--color-orange-invert);
+}
+
+.tbl .intf.blue {
+	background-color: var(--color-blue);
+	color: var(--color-blue-invert);
+}
+
+/* Policies */
+
+.tbl .policy {
+	text-align: center;
+	font-weight: bold;
+}
+
+.tbl .policy.is-blocked {
+	background-color: var(--color-red);
+	color: var(--color-red-invert);
+}
+
+.tbl .policy.is-allowed {
+	background-color: var(--color-green);
+	color: var(--color-green-invert);
+}
+
+.tbl .policy.is-rejected {
+	background-color: var(--color-black);
+	color: var(--color-black-invert);
+}
+
+table.fw-nat tbody tr td {
+	height: 2.25em;
+}
+
+/*
+	Graphs
+*/
+
+.graph {
+	padding: 0.125rem;
+}
+
+/*
+	The size of the image is defined here and the graph will be rendered
+	in exactly this size
+*/
+.graph img {
+	display: block;
+	box-sizing: border-box;
+
+	width: 100%;
+	aspect-ratio: 2 / 1;
+	min-height: 18rem;
+
+	/* Don't stretch any graphs that have been rendered in a different size */
+	object-fit: contain;
+
+	margin-bottom: 0.5rem;
+	padding: 0;
+
+	/* The filter below inverts the border as well: this light grey ends up as the dark border colour */
+	border: 1px solid #e4e2dd;
+	border-radius: var(--radius-small);
+
+	/* The graphs are rendered on white: turn them dark, colours keep their hue */
+	filter: invert(0.92) hue-rotate(180deg);
+}
+
+/* Downloads below each graph */
+
+.graph ul.graph-downloads {
+	list-style-type: none;
+
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+
+	margin: 0;
+	padding: 0;
+
+	font-size: 0.8rem;
+}
+
+.graph ul.graph-downloads li {
+	margin-left: 0.5rem;
+}
+
+/* The time range of all graphs on the page */
+
+nav.graph-ranges {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+
+	margin-bottom: 1rem;
+	padding: 0.5rem 0;
+
+	background-color: var(--color-surface);
+}
+
+nav.graph-ranges ul {
+	list-style-type: none;
+
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+
+	margin: 0;
+	padding: 0;
+}
+
+nav.graph-ranges ul li {
+	margin: 0 0.125rem;
+}
+
+nav.graph-ranges ul li button {
+	background: none;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-small);
+	cursor: pointer;
+
+	background-color: var(--color-surface-raised);
+	color: var(--color-text);
+
+	padding: 0.5rem 1rem;
+}
+
+nav.graph-ranges ul li button:hover {
+	background-color: var(--color-head-hover);
+}
+
+nav.graph-ranges ul li button.selected {
+	border-color: var(--color-primary);
+	background-color: var(--color-primary);
+	color: var(--color-primary-invert);
+}
+
+/* Graphs that are only shown on request */
+
+details.graphs > summary {
+	cursor: pointer;
+
+	margin-bottom: 2rem;
+	padding: 0.5rem 1rem;
+
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-small);
+	background-color: var(--color-surface-raised);
+	color: var(--color-text);
+}
+
+/* A short explanation of what a graph shows */
+
+.graph p.graph-description {
+	margin: 0.5rem 0 0;
+	font-size: 0.9rem;
+	color: var(--color-text-muted);
+}
+
+/* The title of a graph links to the graph on its own page */
+
+a.graph-title {
+	color: inherit;
+	text-decoration: none;
+}
+
+a.graph-title:hover {
+	text-decoration: underline;
+}
+
+/* Groups of graphs (e.g. one for each zone or disk) */
+
+section.graphs-group {
+	margin-bottom: 3rem;
+}
+
+section.graphs-group > h2.title {
+	font-size: 1.5rem;
+	border-bottom: 2px solid var(--color-border-strong);
+}
+
+/* RRD graph images */
+
+div.rrdimage > ul {
+	list-style-type: none;
+	margin: 0;
+	display: flex;
+	justify-content: center;
+}
+
+.rrdimage li:not(:first-child)::before {
+	content: "-";
+	padding: 0 0.3em;
+	color: var(--color-text-muted);
+}
+
+.rrdimage button {
+	padding: 0.3em;
+	font-weight: 700;
+	color: var(--color-link);
+	border: none;
+	background: none;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.rrdimage button:focus {
+	outline: none;
+	box-shadow: none;
+}
+
+.rrdimage button.selected {
+	text-decoration: underline;
+}
+
+div.rrdimage > img {
+	padding: 0;
+	max-width: 100%;
+	min-height: 290px;
+	border-radius: var(--radius-small);
+	filter: invert(0.92) hue-rotate(180deg);
+}
+
+/*
+	Dark mode: form controls
+
+	The original leaves them to the browser. :where() keeps the specificity at
+	zero, so every other rule of this file or of a page still wins.
+*/
+
+:where(
+	input:not([type]),
+	input[type=text],
+	input[type=password],
+	input[type=number],
+	input[type=email],
+	input[type=search],
+	input[type=url],
+	input[type=tel],
+	input[type=date],
+	input[type=time],
+	input[type=datetime-local],
+	input[type=file],
+	select,
+	textarea
+) {
+	background-color: var(--color-surface-raised);
+	color: var(--color-text);
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-small);
+	padding: 0.3em 0.5em;
+	font-family: inherit;
+	font-size: inherit;
+}
+
+:where(textarea) {
+	font-family: ui-monospace, Consolas, "DejaVu Sans Mono", monospace;
+	line-height: 1.5;
+}
+
+:where(select) option {
+	background-color: var(--color-surface-raised);
+	color: var(--color-text);
+}
+
+:where(input, select, textarea):focus {
+	outline: none;
+	border-color: var(--color-primary);
+	box-shadow: 0 0 0 3px var(--color-focus);
+}
+
+:where(
+	button,
+	input[type=submit],
+	input[type=button],
+	input[type=reset]
+),
+input[type=file]::file-selector-button {
+	background-color: var(--color-head);
+	color: var(--color-text);
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-small);
+	padding: 0.35em 0.9em;
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+input[type=file]::file-selector-button {
+	margin-right: 0.6em;
+}
+
+:where(
+	button,
+	input[type=submit],
+	input[type=button],
+	input[type=reset]
+):hover,
+input[type=file]::file-selector-button:hover {
+	background-color: var(--color-primary);
+	border-color: var(--color-primary);
+	color: var(--color-primary-invert);
+}
+
+:where(button, input[type=submit], input[type=button], input[type=reset]):focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 3px var(--color-focus);
+}
+
+:where(button, input, select, textarea):disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+fieldset {
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-small);
+}
+
+legend {
+	padding: 0 0.4em;
+	color: var(--color-text-muted);
+}
+
+/*
+	Dark mode: light colours that pages write into their HTML
+
+	colors.txt: color15 #cccccc, color19 #eae9ee, color20 #d6d6d6, color21 #ffffff, color22 #f0f0f0
+	header.pl:  table1colour #f5f5f5, table2colour #fafafa, colouryellow #ffff00
+
+	A bgcolor attribute loses against every rule, so the zebra rows of .tbl still
+	win as in the original. An inline style only loses against !important.
+*/
+
+[bgcolor="#d6d6d6" i], [bgcolor="#f5f5f5" i], [bgcolor="#cccccc" i], [bgcolor="#c0c0c0" i] {
+	background-color: var(--color-grey);
+}
+
+[bgcolor="#f0f0f0" i], [bgcolor="#fafafa" i], [bgcolor="#f4f4f4" i], [bgcolor="#eae9ee" i],
+[bgcolor="#ffffff" i], [bgcolor="white" i] {
+	background-color: var(--color-light-grey);
+}
+
+[style*="background-color:#d6d6d6" i], [style*="background-color: #d6d6d6" i],
+[style*="background-color:#f5f5f5" i], [style*="background-color: #f5f5f5" i],
+[style*="background-color:#cccccc" i], [style*="background-color: #cccccc" i] {
+	background-color: var(--color-grey) !important;
+}
+
+[style*="background-color:#f0f0f0" i], [style*="background-color: #f0f0f0" i],
+[style*="background-color:#fafafa" i], [style*="background-color: #fafafa" i],
+[style*="background-color:#eae9ee" i], [style*="background-color: #eae9ee" i],
+[style*="background-color:#ffffff" i], [style*="background-color: #ffffff" i] {
+	background-color: var(--color-light-grey) !important;
+}
+
+/* The row that is being edited */
+[bgcolor="#ffff00" i] {
+	background-color: var(--color-highlight);
+}
+
+[style*="background-color:#ffff00" i], [style*="background-color: #ffff00" i] {
+	background-color: var(--color-highlight) !important;
+}
+
+/*
+	Dark mode: zone colours that pages write into their HTML
+
+	header.pl: colourgreen #339933, colourred #993333, colourblue #333399,
+	colourorange #ff9933, colourovpn #339999, colourvpn #990099 (IPsec),
+	colourwg #ff007f (WireGuard). The pages write "background-color:" with no,
+	one or two spaces before the colour, and an inline style only loses against
+	!important. A bgcolor attribute loses against every rule, so the zebra rows
+	of .tbl still win there as in the original. Some pages also use their own
+	status colours as bgcolor: #00c000 and #00a000 for success, #ff0000,
+	#d00000 and #ff4d4d for errors.
+*/
+
+:is([style*="background-color:#339933" i], [style*="background-color: #339933" i], [style*="background-color:  #339933" i]) {
+	background-color: var(--color-green) !important;
+}
+
+:is([style*="background-color:#993333" i], [style*="background-color: #993333" i], [style*="background-color:  #993333" i]) {
+	background-color: var(--color-red) !important;
+}
+
+:is([style*="background-color:#333399" i], [style*="background-color: #333399" i], [style*="background-color:  #333399" i]) {
+	background-color: var(--color-blue) !important;
+}
+
+:is([style*="background-color:#ff9933" i], [style*="background-color: #ff9933" i], [style*="background-color:  #ff9933" i]) {
+	background-color: var(--color-orange) !important;
+}
+
+:is([style*="background-color:#339999" i], [style*="background-color: #339999" i], [style*="background-color:  #339999" i]) {
+	background-color: var(--color-ovpn) !important;
+}
+
+:is([style*="background-color:#990099" i], [style*="background-color: #990099" i], [style*="background-color:  #990099" i]) {
+	background-color: var(--color-ipsec) !important;
+}
+
+:is([style*="background-color:#ff007f" i], [style*="background-color: #ff007f" i], [style*="background-color:  #ff007f" i]) {
+	background-color: var(--color-wireguard) !important;
+}
+
+[bgcolor="#339933" i], [bgcolor="#00c000" i], [bgcolor="#00a000" i] {
+	background-color: var(--color-green);
+}
+
+[bgcolor="#993333" i], [bgcolor="#ff0000" i], [bgcolor="#d00000" i], [bgcolor="#ff4d4d" i] {
+	background-color: var(--color-red);
+}
+
+[bgcolor="#333399" i] {
+	background-color: var(--color-blue);
+}
+
+[bgcolor="#ff9933" i] {
+	background-color: var(--color-orange);
+}
+
+[bgcolor="#339999" i] {
+	background-color: var(--color-ovpn);
+}
+
+[bgcolor="#990099" i] {
+	background-color: var(--color-ipsec);
+}
+
+[bgcolor="#ff007f" i] {
+	background-color: var(--color-wireguard);
+}
+
+/* Dark text colours of the zones and old colour names */
+
+font[color="#000000" i], font[color="black" i] {
+	color: var(--color-text);
+}
+
+font:is([color="#993333" i], [color="red" i], [color="#ff0000" i]) {
+	color: var(--color-error-text);
+}
+
+font[color="#333399" i], font[color="blue" i] {
+	color: #8f9dff;
+}
+
+font[color="#990099" i] {
+	color: #e27ae2;
+}
+
+font[color="#339999" i] {
+	color: #5cc6c6;
+}
+
+font[color="green" i] {
+	color: #5cc05c;
+}
+
+/*
+	Dark mode: pages with their own stylesheet in the head (it comes before
+	this file, so the same selectors here win)
+*/
+
+/* zoneconf.cgi */
+#zoneconf tr {
+	background-color: var(--color-light-grey);
+}
+
+#zoneconf tr:nth-child(2n+3) {
+	background-color: var(--color-grey);
+}
+
+#zoneconf td.heading {
+	background-color: var(--color-head);
+	color: var(--color-text);
+}
+
+#zoneconf tr.nic-row > td:first-child {
+	background-color: #3a404a;
+}
+
+#zoneconf tr.option-row > td:first-child {
+	background-color: #30353e;
+}
+
+#zoneconf td.topleft {
+	background-color: var(--color-surface);
+}
+
+#zoneconf td.green {
+	background-color: var(--color-green);
+}
+
+#zoneconf td.red {
+	background-color: var(--color-red);
+}
+
+#zoneconf td.blue {
+	background-color: var(--color-blue);
+}
+
+#zoneconf td.orange {
+	background-color: var(--color-orange);
+}
+
+/* pakfire.cgi */
+#pfmain tr > td.heading {
+	background-color: var(--color-grey);
+}
+
+/*
+	Dark mode: percentage bars
+
+	media.cgi writes the colours of its bars into the HTML (#a0a0a0 for bar
+	and frame, #e2e2e2 for the free space), updatexlrator.cgi uses the classes
+	percent-box, percent-bar and percent-space. Both become a rounded track.
+*/
+
+:is(table.percent-box, table[style*="border-color:#a0a0a0" i]) {
+	width: 100px;
+	height: 10px;
+	border: 0 !important;
+	border-radius: 999px;
+	background-color: var(--color-border-strong);
+}
+
+:is(table.percent-box, table[style*="border-color:#a0a0a0" i]) td {
+	padding: 0;
+	border: 0 !important;
+	background-color: transparent !important;
+}
+
+:is(table.percent-box, table[style*="border-color:#a0a0a0" i]) td:is(.percent-bar, [style*="background-color:#a0a0a0" i]) {
+	border-radius: 999px;
+	background-color: var(--color-text-muted) !important;
+}
+
+/* The spacer image in every cell would make the bar higher */
+:is(table.percent-box, table[style*="border-color:#a0a0a0" i]) img {
+	display: none;
+}
+
+/*
+	Dark mode: icons
+
+	The old GIF and PNG icons are made for a white background. Each one is
+	found by its file name, its own image is pushed out by the left padding,
+	and an icon of Font Awesome Free is drawn as a mask in its place, so
+	colour and hover come from this file. The on and off images are drawn
+	like the checkboxes of the browser. Every icon keeps the size of the image
+	it replaces. Logos, the coloured LEDs and badges of zones and VPNs, flags
+	and the HTTP/IP labels stay as they are.
+
+	Icons: Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com
+	License: https://fontawesome.com/license/free (icons: CC BY 4.0)
+	Copyright 2024 Fonticons, Inc.
+*/
+
+:root {
+	--color-icon-green       : #4cc26b;
+	--color-icon-green-hover : #6ee08b;
+
+	--fa-trash-can: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M170.5 51.6L151.5 80l145 0-19-28.4c-1.5-2.2-4-3.6-6.7-3.6l-93.7 0c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80 368 80l48 0 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-8 0 0 304c0 44.2-35.8 80-80 80l-224 0c-44.2 0-80-35.8-80-80l0-304-8 0c-13.3 0-24-10.7-24-24S10.7 80 24 80l8 0 48 0 13.8 0 36.7-55.1C140.9 9.4 158.4 0 177.1 0l93.7 0c18.7 0 36.2 9.4 46.6 24.9zM80 128l0 304c0 17.7 14.3 32 32 32l224 0c17.7 0 32-14.3 32-32l0-304L80 128zm80 64l0 208c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-208c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0l0 208c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-208c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0l0 208c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-208c0-8.8 7.2-16 16-16s16 7.2 16 16z'/%3E%3C/svg%3E");
+	--fa-pen-to-square: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152L0 424c0 48.6 39.4 88 88 88l272 0c48.6 0 88-39.4 88-88l0-112c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 112c0 22.1-17.9 40-40 40L88 464c-22.1 0-40-17.9-40-40l0-272c0-22.1 17.9-40 40-40l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L88 64z'/%3E%3C/svg%3E");
+	--fa-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l140.1 0L400 115.9 400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-204.1c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-32-48 0 0 32c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l32 0 0-48-32 0z'/%3E%3C/svg%3E");
+	--fa-circle-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM232 344l0-64-64 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l64 0 0-64c0-13.3 10.7-24 24-24s24 10.7 24 24l0 64 64 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-64 0 0 64c0 13.3-10.7 24-24 24s-24-10.7-24-24z'/%3E%3C/svg%3E");
+	--fa-chevron-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M233.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L256 173.3 86.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z'/%3E%3C/svg%3E");
+	--fa-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z'/%3E%3C/svg%3E");
+	--fa-circle-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zM188.3 147.1c7.6-4.2 16.8-4.1 24.3 .5l144 88c7.1 4.4 11.5 12.1 11.5 20.5s-4.4 16.1-11.5 20.5l-144 88c-7.4 4.5-16.7 4.7-24.3 .5s-12.3-12.2-12.3-20.9l0-176c0-8.7 4.7-16.7 12.3-20.9z'/%3E%3C/svg%3E");
+	--fa-circle-stop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm192-96l128 0c17.7 0 32 14.3 32 32l0 128c0 17.7-14.3 32-32 32l-128 0c-17.7 0-32-14.3-32-32l0-128c0-17.7 14.3-32 32-32z'/%3E%3C/svg%3E");
+	--fa-download: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 242.7-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7 288 32zM64 352c-35.3 0-64 28.7-64 64l0 32c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-32c0-35.3-28.7-64-64-64l-101.5 0-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352 64 352zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z'/%3E%3C/svg%3E");
+	--fa-upload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M288 109.3L288 352c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-242.7-73.4 73.4c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l128-128c12.5-12.5 32.8-12.5 45.3 0l128 128c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L288 109.3zM64 352l128 0c0 35.3 28.7 64 64 64s64-28.7 64-64l128 0c35.3 0 64 28.7 64 64l0 32c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64l0-32c0-35.3 28.7-64 64-64zM432 456a24 24 0 1 0 0-48 24 24 0 1 0 0 48z'/%3E%3C/svg%3E");
+	--fa-floppy-disk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M48 96l0 320c0 8.8 7.2 16 16 16l320 0c8.8 0 16-7.2 16-16l0-245.5c0-4.2-1.7-8.3-4.7-11.3l33.9-33.9c12 12 18.7 28.3 18.7 45.3L448 416c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l245.5 0c17 0 33.3 6.7 45.3 18.7l74.5 74.5-33.9 33.9L320.8 84.7c-.3-.3-.5-.5-.8-.8L320 184c0 13.3-10.7 24-24 24l-192 0c-13.3 0-24-10.7-24-24L80 80 64 80c-8.8 0-16 7.2-16 16zm80-16l0 80 144 0 0-80L128 80zm32 240a64 64 0 1 1 128 0 64 64 0 1 1 -128 0z'/%3E%3C/svg%3E");
+	--fa-arrows-rotate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M105.1 202.6c7.7-21.8 20.2-42.3 37.8-59.8c62.5-62.5 163.8-62.5 226.3 0L386.3 160 352 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l111.5 0c0 0 0 0 0 0l.4 0c17.7 0 32-14.3 32-32l0-112c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 35.2L414.4 97.6c-87.5-87.5-229.3-87.5-316.8 0C73.2 122 55.6 150.7 44.8 181.4c-5.9 16.7 2.9 34.9 19.5 40.8s34.9-2.9 40.8-19.5zM39 289.3c-5 1.5-9.8 4.2-13.7 8.2c-4 4-6.7 8.8-8.1 14c-.3 1.2-.6 2.5-.8 3.8c-.3 1.7-.4 3.4-.4 5.1L16 432c0 17.7 14.3 32 32 32s32-14.3 32-32l0-35.1 17.6 17.5c0 0 0 0 0 0c87.5 87.4 229.3 87.4 316.7 0c24.4-24.4 42.1-53.1 52.9-83.8c5.9-16.7-2.9-34.9-19.5-40.8s-34.9 2.9-40.8 19.5c-7.7 21.8-20.2 42.3-37.8 59.8c-62.5 62.5-163.8 62.5-226.3 0l-.1-.1L125.6 352l34.4 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L48.4 288c-1.6 0-3.2 .1-4.8 .3s-3.1 .5-4.6 1z'/%3E%3C/svg%3E");
+	--fa-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z'/%3E%3C/svg%3E");
+	--fa-circle-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l24 0 0-64-24 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l48 0c13.3 0 24 10.7 24 24l0 88 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-80 0c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z'/%3E%3C/svg%3E");
+	--fa-circle-question: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm169.8-90.7c7.9-22.3 29.1-37.3 52.8-37.3l58.3 0c34.9 0 63.1 28.3 63.1 63.1c0 22.6-12.1 43.5-31.7 54.8L280 264.4c-.2 13-10.9 23.6-24 23.6c-13.3 0-24-10.7-24-24l0-13.5c0-8.6 4.6-16.5 12.1-20.8l44.3-25.4c4.7-2.7 7.6-7.7 7.6-13.1c0-8.4-6.8-15.1-15.1-15.1l-58.3 0c-3.4 0-6.4 2.1-7.5 5.3l-.4 1.2c-4.4 12.5-18.2 19-30.6 14.6s-19-18.2-14.6-30.6l.4-1.2zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z'/%3E%3C/svg%3E");
+	--fa-triangle-exclamation: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480L40 480c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24l0 112c0 13.3 10.7 24 24 24s24-10.7 24-24l0-112c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z'/%3E%3C/svg%3E");
+	--fa-lightbulb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath d='M297.2 248.9C311.6 228.3 320 203.2 320 176c0-70.7-57.3-128-128-128S64 105.3 64 176c0 27.2 8.4 52.3 22.8 72.9c3.7 5.3 8.1 11.3 12.8 17.7c0 0 0 0 0 0c12.9 17.7 28.3 38.9 39.8 59.8c10.4 19 15.7 38.8 18.3 57.5L109 384c-2.2-12-5.9-23.7-11.8-34.5c-9.9-18-22.2-34.9-34.5-51.8c0 0 0 0 0 0s0 0 0 0c-5.2-7.1-10.4-14.2-15.4-21.4C27.6 247.9 16 213.3 16 176C16 78.8 94.8 0 192 0s176 78.8 176 176c0 37.3-11.6 71.9-31.4 100.3c-5 7.2-10.2 14.3-15.4 21.4c0 0 0 0 0 0s0 0 0 0c-12.3 16.8-24.6 33.7-34.5 51.8c-5.9 10.8-9.6 22.5-11.8 34.5l-48.6 0c2.6-18.7 7.9-38.6 18.3-57.5c11.5-20.9 26.9-42.1 39.8-59.8c0 0 0 0 0 0s0 0 0 0s0 0 0 0c4.7-6.4 9-12.4 12.7-17.7zM192 128c-26.5 0-48 21.5-48 48c0 8.8-7.2 16-16 16s-16-7.2-16-16c0-44.2 35.8-80 80-80c8.8 0 16 7.2 16 16s-7.2 16-16 16zm0 384c-44.2 0-80-35.8-80-80l0-16 160 0 0 16c0 44.2-35.8 80-80 80z'/%3E%3C/svg%3E");
+	--fa-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M464 256A208 208 0 1 1 48 256a208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z'/%3E%3C/svg%3E");
+	--fa-qrcode: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M0 80C0 53.5 21.5 32 48 32l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48L0 80zM64 96l0 64 64 0 0-64L64 96zM0 336c0-26.5 21.5-48 48-48l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-96zm64 16l0 64 64 0 0-64-64 0zM304 32l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-96c0-26.5 21.5-48 48-48zm80 64l-64 0 0 64 64 0 0-64zM256 304c0-8.8 7.2-16 16-16l64 0c8.8 0 16 7.2 16 16s7.2 16 16 16l32 0c8.8 0 16-7.2 16-16s7.2-16 16-16s16 7.2 16 16l0 96c0 8.8-7.2 16-16 16l-64 0c-8.8 0-16-7.2-16-16s-7.2-16-16-16s-16 7.2-16 16l0 64c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-160zM368 480a16 16 0 1 1 0-32 16 16 0 1 1 0 32zm64 0a16 16 0 1 1 0-32 16 16 0 1 1 0 32z'/%3E%3C/svg%3E");
+	--fa-chart-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M64 64c0-17.7-14.3-32-32-32S0 46.3 0 64L0 400c0 44.2 35.8 80 80 80l400 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 416c-8.8 0-16-7.2-16-16L64 64zm406.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L320 210.7l-57.4-57.4c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L240 221.3l57.4 57.4c12.5 12.5 32.8 12.5 45.3 0l128-128z'/%3E%3C/svg%3E");
+	--fa-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M352 256c0 22.2-1.2 43.6-3.3 64l-185.3 0c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64l185.3 0c2.2 20.4 3.3 41.8 3.3 64zm28.8-64l123.1 0c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64l-123.1 0c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32l-116.7 0c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0l-176.6 0c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 20.9 58.2 27 94.7zm-209 0L18.6 160C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192l123.1 0c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64L8.1 320C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6l176.6 0c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352l116.7 0zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6l116.7 0z'/%3E%3C/svg%3E");
+	--fa-apple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath d='M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z'/%3E%3C/svg%3E");
+	--fa-asterisk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath d='M192 32c17.7 0 32 14.3 32 32l0 135.5 111.5-66.9c15.2-9.1 34.8-4.2 43.9 11s4.2 34.8-11 43.9L254.2 256l114.3 68.6c15.2 9.1 20.1 28.7 11 43.9s-28.7 20.1-43.9 11L224 312.5 224 448c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-135.5L48.5 379.4c-15.2 9.1-34.8 4.2-43.9-11s-4.2-34.8 11-43.9L129.8 256 15.5 187.4c-15.2-9.1-20.1-28.7-11-43.9s28.7-20.1 43.9-11L160 199.5 160 64c0-17.7 14.3-32 32-32z'/%3E%3C/svg%3E");
+	--fa-circle-notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M222.7 32.1c5 16.9-4.6 34.8-21.5 39.8C121.8 95.6 64 169.1 64 256c0 106 86 192 192 192s192-86 192-192c0-86.9-57.8-160.4-137.1-184.1c-16.9-5-26.6-22.9-21.5-39.8s22.9-26.6 39.8-21.5C434.9 42.1 512 140 512 256c0 141.4-114.6 256-256 256S0 397.4 0 256C0 140 77.1 42.1 182.9 10.6c16.9-5 34.8 4.6 39.8 21.5z'/%3E%3C/svg%3E");
+	--fa-envelope: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M64 112c-8.8 0-16 7.2-16 16l0 22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1l0-22.1c0-8.8-7.2-16-16-16L64 112zM48 212.2L48 384c0 8.8 7.2 16 16 16l384 0c8.8 0 16-7.2 16-16l0-171.8L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64l384 0c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 448c-35.3 0-64-28.7-64-64L0 128z'/%3E%3C/svg%3E");
+}
+
+:is(img, input[type=image]):is(
+	[src$="/images/on.gif"],
+	[src$="/images/off.gif"],
+	[src$="/images/delete.gif"],
+	[src$="/images/user-trash.png"],
+	[src$="/images/edit.gif"],
+	[src$="/images/addblue.gif"],
+	[src$="/images/urlfilter/copy.gif"],
+	[src$="/images/add.gif"],
+	[src$="/images/addgreen.gif"],
+	[src$="/images/wio/add.png"],
+	[src$="/images/up.gif"],
+	[src$="/images/down.gif"],
+	[src$="/images/go-up.png"],
+	[src$="/images/go-down.png"],
+	[src$="/images/floppy.gif"],
+	[src$="/images/media-floppy.png"],
+	[src$="/images/package-x-generic.png"],
+	[src$="/images/document-save.png"],
+	[src$="/images/reload.gif"],
+	[src$="/images/view-refresh.png"],
+	[src$="/images/wio/refresh.png"],
+	[src$="/images/back.png"],
+	[src$="/images/wio/back.png"],
+	[src$="/images/info.gif"],
+	[src$="/images/help-browser.png"],
+	[src$="/images/dialog-warning.png"],
+	[src$="/images/wakeup.gif"],
+	[src$="/images/clock.gif"],
+	[src$="/images/qr-code.png"],
+	[src$="/images/utilities-system-monitor.png"],
+	[src$="/images/wio/graph.png"],
+	[src$="/images/wio/no_graph.png"],
+	[src$="/images/updbooster/updxl-globe.gif"],
+	[src$="/images/apple.png"],
+	[src$="/blob.gif"],
+	[src$="/images/indicator.gif"],
+	[src$="/images/wio/mailgreenon.png"],
+	[src$="/images/wio/mailredon.png"],
+	[src$="/images/wio/mailgreenoff.png"],
+	[src$="/images/wio/mailredoff.png"]
+) {
+	box-sizing: border-box !important;
+	width: var(--icon-w, 20px) !important;
+	height: var(--icon-h, 20px) !important;
+	padding: 0 0 0 var(--icon-w, 20px) !important;
+	overflow: hidden;
+	background-color: var(--icon-color, var(--color-text-muted));
+	-webkit-mask: var(--icon) center / var(--icon-size, 15px) var(--icon-size, 15px) no-repeat;
+	mask: var(--icon) center / var(--icon-size, 15px) var(--icon-size, 15px) no-repeat;
+	transition: background-color 0.15s;
+
+	/* Images had a padding of 3px in the original: keep their space */
+	&:is(img) {
+		margin: 3px;
+		vertical-align: middle;
+	}
+
+	&:is(input):hover, a:hover > & {
+		background-color: var(--icon-hover, var(--color-text));
+	}
+}
+
+/* Original size 10x9 */
+:is(img, input[type=image]):is([src$="/blob.gif"]) {
+	--icon-w: 10px;
+	--icon-h: 9px;
+	--icon-size: 8px;
+}
+
+/* Original size 16x16 */
+:is(img, input[type=image]):is([src$="/images/user-trash.png"], [src$="/images/go-up.png"], [src$="/images/go-down.png"], [src$="/images/media-floppy.png"], [src$="/images/package-x-generic.png"], [src$="/images/document-save.png"], [src$="/images/view-refresh.png"], [src$="/images/help-browser.png"], [src$="/images/dialog-warning.png"], [src$="/images/clock.gif"], [src$="/images/utilities-system-monitor.png"], [src$="/images/wio/mailgreenon.png"], [src$="/images/wio/mailredon.png"], [src$="/images/wio/mailgreenoff.png"], [src$="/images/wio/mailredoff.png"]) {
+	--icon-w: 16px;
+	--icon-h: 16px;
+	--icon-size: 13px;
+}
+
+/* Original size 20x10 */
+:is(img, input[type=image]):is([src$="/images/up.gif"], [src$="/images/down.gif"]) {
+	--icon-w: 20px;
+	--icon-h: 10px;
+	--icon-size: 14px;
+}
+
+/* Original size 22x22 */
+:is(img, input[type=image]):is([src$="/images/wio/refresh.png"]) {
+	--icon-w: 22px;
+	--icon-h: 22px;
+	--icon-size: 16px;
+}
+
+/* Original size 24x24 */
+:is(img, input[type=image]):is([src$="/images/back.png"], [src$="/images/wio/back.png"]) {
+	--icon-w: 24px;
+	--icon-h: 24px;
+	--icon-size: 16px;
+}
+
+/* Original size 32x32 */
+:is(img, input[type=image]):is([src$="/images/indicator.gif"]) {
+	--icon-w: 32px;
+	--icon-h: 32px;
+	--icon-size: 22px;
+}
+
+/* Delete, remove */
+:is(img, input[type=image]):is([src$="/images/delete.gif"], [src$="/images/user-trash.png"]) {
+	--icon: var(--fa-trash-can);
+	--icon-color: var(--color-error-text);
+	--icon-hover: #ff4d6a;
+}
+
+/* Edit */
+:is(img, input[type=image]):is([src$="/images/edit.gif"]) {
+	--icon: var(--fa-pen-to-square);
+}
+
+/* Copy (a rule of the firewall) */
+:is(img, input[type=image]):is([src$="/images/addblue.gif"], [src$="/images/urlfilter/copy.gif"]) {
+	--icon: var(--fa-copy);
+}
+
+/* Add */
+:is(img, input[type=image]):is([src$="/images/add.gif"], [src$="/images/addgreen.gif"], [src$="/images/wio/add.png"]) {
+	--icon: var(--fa-circle-plus);
+	--icon-color: var(--color-icon-green);
+	--icon-hover: var(--color-icon-green-hover);
+}
+
+/* Move up */
+:is(img, input[type=image]):is([src$="/images/up.gif"]) {
+	--icon: var(--fa-chevron-up);
+}
+
+/* Move down */
+:is(img, input[type=image]):is([src$="/images/down.gif"]) {
+	--icon: var(--fa-chevron-down);
+}
+
+/* Start a service */
+:is(img, input[type=image]):is([src$="/images/go-up.png"]) {
+	--icon: var(--fa-circle-play);
+	--icon-color: var(--color-icon-green);
+	--icon-hover: var(--color-icon-green-hover);
+}
+
+/* Stop a service */
+:is(img, input[type=image]):is([src$="/images/go-down.png"]) {
+	--icon: var(--fa-circle-stop);
+	--icon-color: var(--color-error-text);
+	--icon-hover: #ff4d6a;
+}
+
+/* Download (certificates, files, backups) */
+:is(img, input[type=image]):is([src$="/images/floppy.gif"], [src$="/images/media-floppy.png"], [src$="/images/package-x-generic.png"]) {
+	--icon: var(--fa-download);
+}
+
+/* Save (create a backup) */
+:is(img, input[type=image]):is([src$="/images/document-save.png"]) {
+	--icon: var(--fa-floppy-disk);
+}
+
+/* Restart, renew, refresh */
+:is(img, input[type=image]):is([src$="/images/reload.gif"], [src$="/images/view-refresh.png"], [src$="/images/wio/refresh.png"]) {
+	--icon: var(--fa-arrows-rotate);
+}
+
+/* Back */
+:is(img, input[type=image]):is([src$="/images/back.png"], [src$="/images/wio/back.png"]) {
+	--icon: var(--fa-arrow-left);
+}
+
+/* Show (files, certificates, keys) */
+:is(img, input[type=image]):is([src$="/images/info.gif"]) {
+	--icon: var(--fa-circle-info);
+	--icon-color: #7aa7ff;
+	--icon-hover: #a9c6ff;
+}
+
+/* Online help next to the page title */
+:is(img, input[type=image]):is([src$="/images/help-browser.png"]) {
+	--icon: var(--fa-circle-question);
+}
+
+/* Warning */
+:is(img, input[type=image]):is([src$="/images/dialog-warning.png"]) {
+	--icon: var(--fa-triangle-exclamation);
+	--icon-color: var(--color-warning-text);
+	--icon-hover: #ffe08a;
+}
+
+/* Wake on LAN */
+:is(img, input[type=image]):is([src$="/images/wakeup.gif"]) {
+	--icon: var(--fa-lightbulb);
+	--icon-color: var(--color-warning-text);
+	--icon-hover: #ffe08a;
+}
+
+/* Waiting for a refresh */
+:is(img, input[type=image]):is([src$="/images/clock.gif"]) {
+	--icon: var(--fa-clock);
+}
+
+/* Show the OTP QR code */
+:is(img, input[type=image]):is([src$="/images/qr-code.png"]) {
+	--icon: var(--fa-qrcode);
+}
+
+/* Show a graph */
+:is(img, input[type=image]):is([src$="/images/utilities-system-monitor.png"], [src$="/images/wio/graph.png"]) {
+	--icon: var(--fa-chart-line);
+}
+
+/* No graph */
+:is(img, input[type=image]):is([src$="/images/wio/no_graph.png"]) {
+	--icon: var(--fa-chart-line);
+	--icon-color: #4b5260;
+	--icon-hover: #4b5260;
+}
+
+/* Last source checkup (update accelerator) */
+:is(img, input[type=image]):is([src$="/images/updbooster/updxl-globe.gif"]) {
+	--icon: var(--fa-globe);
+}
+
+/* Apple configuration profile */
+:is(img, input[type=image]):is([src$="/images/apple.png"]) {
+	--icon: var(--fa-apple);
+}
+
+/* Required field */
+:is(img, input[type=image]):is([src$="/blob.gif"]) {
+	--icon: var(--fa-asterisk);
+	--icon-color: var(--color-link);
+	--icon-hover: var(--color-link);
+}
+
+/* Loading */
+:is(img, input[type=image]):is([src$="/images/indicator.gif"]) {
+	--icon: var(--fa-circle-notch);
+	--icon-color: var(--color-primary);
+	--icon-hover: var(--color-primary);
+}
+
+/* Mail notification on (green zone) */
+:is(img, input[type=image]):is([src$="/images/wio/mailgreenon.png"]) {
+	--icon: var(--fa-envelope);
+	--icon-color: var(--color-icon-green);
+	--icon-hover: var(--color-icon-green-hover);
+}
+
+/* Mail notification on (red zone) */
+:is(img, input[type=image]):is([src$="/images/wio/mailredon.png"]) {
+	--icon: var(--fa-envelope);
+	--icon-color: var(--color-error-text);
+	--icon-hover: #ff4d6a;
+}
+
+/* Mail notification off */
+:is(img, input[type=image]):is([src$="/images/wio/mailgreenoff.png"], [src$="/images/wio/mailredoff.png"]) {
+	--icon: var(--fa-envelope);
+	--icon-color: #4b5260;
+	--icon-hover: var(--color-text-muted);
+}
+
+/* Enabled, drawn like a checked checkbox */
+:is(img, input[type=image]):is([src$="/images/on.gif"]) {
+	--icon-color: transparent;
+	--icon-hover: transparent;
+	-webkit-mask: none;
+	mask: none;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Crect width='13' height='13' rx='2.5' fill='%23ff2e52'/%3E%3Cpath d='M3.2 6.7 5.5 9 9.8 4.3' fill='none' stroke='%23ffffff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px 13px no-repeat;
+}
+
+/* Disabled, drawn like an empty checkbox */
+:is(img, input[type=image]):is([src$="/images/off.gif"]) {
+	--icon-color: transparent;
+	--icon-hover: transparent;
+	-webkit-mask: none;
+	mask: none;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Crect x='.5' y='.5' width='12' height='12' rx='2' fill='%233b3b3b' stroke='%23858585'/%3E%3C/svg%3E") center / 13px 13px no-repeat;
+}
+
+input[type=image]:is([src$="/images/on.gif"], [src$="/images/off.gif"]):hover {
+	filter: brightness(1.25);
+}
+
+/* The same disk restores a backup when it sends a file (backup.cgi) */
+form[enctype="multipart/form-data" i] :is(img, input[type=image])[src$="/images/media-floppy.png"] {
+	--icon: var(--fa-upload);
+}
+
+/* addblue.gif with a name adds a device (wireless.cgi), without one it copies a rule (firewall.cgi) */
+input[type=image][src$="/images/addblue.gif"][name] {
+	--icon: var(--fa-circle-plus);
+	--icon-color: var(--color-icon-green);
+	--icon-hover: var(--color-icon-green-hover);
+}
+
+/* The loading indicator turns */
+@keyframes icon-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+img[src$="/images/indicator.gif"] {
+	animation: icon-spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	img[src$="/images/indicator.gif"] {
+		animation-duration: 3s;
+	}
+}
